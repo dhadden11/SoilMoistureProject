@@ -1,0 +1,597 @@
+
+Switch_LED_delay_Interrupt.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   0000018c  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000003ac  0800018c  0800018c  0000118c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  08000538  08000540  00001540  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  08000538  08000538  00001540  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  08000538  08000538  00001540  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  08000538  08000540  00001540  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  08000538  08000538  00001538  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  0800053c  0800053c  0000153c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000000  20000000  20000000  00001540  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .sram2        00000000  10000000  10000000  00001540  2**0
+                  CONTENTS
+ 10 .bss          00000020  20000000  20000000  00002000  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000600  20000020  20000020  00002000  2**0
+                  ALLOC
+ 12 .ARM.attributes 00000030  00000000  00000000  00001540  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   000009cc  00000000  00000000  00001570  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 000001ee  00000000  00000000  00001f3c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 000000c0  00000000  00000000  00002130  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 00000088  00000000  00000000  000021f0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  0001c3f5  00000000  00000000  00002278  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   00000869  00000000  00000000  0001e66d  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    0009e8eb  00000000  00000000  0001eed6  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .comment      00000043  00000000  00000000  000bd7c1  2**0
+                  CONTENTS, READONLY
+ 21 .debug_frame  00000234  00000000  00000000  000bd804  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .debug_line_str 0000009f  00000000  00000000  000bda38  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+0800018c <__do_global_dtors_aux>:
+ 800018c:	b510      	push	{r4, lr}
+ 800018e:	4c05      	ldr	r4, [pc, #20]	@ (80001a4 <__do_global_dtors_aux+0x18>)
+ 8000190:	7823      	ldrb	r3, [r4, #0]
+ 8000192:	b933      	cbnz	r3, 80001a2 <__do_global_dtors_aux+0x16>
+ 8000194:	4b04      	ldr	r3, [pc, #16]	@ (80001a8 <__do_global_dtors_aux+0x1c>)
+ 8000196:	b113      	cbz	r3, 800019e <__do_global_dtors_aux+0x12>
+ 8000198:	4804      	ldr	r0, [pc, #16]	@ (80001ac <__do_global_dtors_aux+0x20>)
+ 800019a:	f3af 8000 	nop.w
+ 800019e:	2301      	movs	r3, #1
+ 80001a0:	7023      	strb	r3, [r4, #0]
+ 80001a2:	bd10      	pop	{r4, pc}
+ 80001a4:	20000000 	.word	0x20000000
+ 80001a8:	00000000 	.word	0x00000000
+ 80001ac:	08000520 	.word	0x08000520
+
+080001b0 <frame_dummy>:
+ 80001b0:	b508      	push	{r3, lr}
+ 80001b2:	4b03      	ldr	r3, [pc, #12]	@ (80001c0 <frame_dummy+0x10>)
+ 80001b4:	b11b      	cbz	r3, 80001be <frame_dummy+0xe>
+ 80001b6:	4903      	ldr	r1, [pc, #12]	@ (80001c4 <frame_dummy+0x14>)
+ 80001b8:	4803      	ldr	r0, [pc, #12]	@ (80001c8 <frame_dummy+0x18>)
+ 80001ba:	f3af 8000 	nop.w
+ 80001be:	bd08      	pop	{r3, pc}
+ 80001c0:	00000000 	.word	0x00000000
+ 80001c4:	20000004 	.word	0x20000004
+ 80001c8:	08000520 	.word	0x08000520
+
+080001cc <__NVIC_EnableIRQ>:
+  \details Enables a device specific interrupt in the NVIC interrupt controller.
+  \param [in]      IRQn  Device specific interrupt number.
+  \note    IRQn must not be negative.
+ */
+__STATIC_INLINE void __NVIC_EnableIRQ(IRQn_Type IRQn)
+{
+ 80001cc:	b480      	push	{r7}
+ 80001ce:	b083      	sub	sp, #12
+ 80001d0:	af00      	add	r7, sp, #0
+ 80001d2:	4603      	mov	r3, r0
+ 80001d4:	71fb      	strb	r3, [r7, #7]
+  if ((int32_t)(IRQn) >= 0)
+ 80001d6:	f997 3007 	ldrsb.w	r3, [r7, #7]
+ 80001da:	2b00      	cmp	r3, #0
+ 80001dc:	db0b      	blt.n	80001f6 <__NVIC_EnableIRQ+0x2a>
+  {
+    __COMPILER_BARRIER();
+    NVIC->ISER[(((uint32_t)IRQn) >> 5UL)] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
+ 80001de:	79fb      	ldrb	r3, [r7, #7]
+ 80001e0:	f003 021f 	and.w	r2, r3, #31
+ 80001e4:	4907      	ldr	r1, [pc, #28]	@ (8000204 <__NVIC_EnableIRQ+0x38>)
+ 80001e6:	f997 3007 	ldrsb.w	r3, [r7, #7]
+ 80001ea:	095b      	lsrs	r3, r3, #5
+ 80001ec:	2001      	movs	r0, #1
+ 80001ee:	fa00 f202 	lsl.w	r2, r0, r2
+ 80001f2:	f841 2023 	str.w	r2, [r1, r3, lsl #2]
+    __COMPILER_BARRIER();
+  }
+}
+ 80001f6:	bf00      	nop
+ 80001f8:	370c      	adds	r7, #12
+ 80001fa:	46bd      	mov	sp, r7
+ 80001fc:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000200:	4770      	bx	lr
+ 8000202:	bf00      	nop
+ 8000204:	e000e100 	.word	0xe000e100
+
+08000208 <display_counter>:
+// LED1 <--> PB4(Positive Logic On when high)
+// LED2 <--> PB5(Negative Logic On when low)
+// SW1  <--> PC2(Positive Logic high when pressed)
+// SW2  <--> PC3(Negative Logic low when pressed)
+static volatile int counter = 0;    // 2-bit Counter 0 to 3
+static void display_counter(void){  // function to update LEDs based off counter value
+ 8000208:	b480      	push	{r7}
+ 800020a:	af00      	add	r7, sp, #0
+  if (counter & 0x1)				// bit0(LSB)  LED1
+ 800020c:	4b15      	ldr	r3, [pc, #84]	@ (8000264 <display_counter+0x5c>)
+ 800020e:	681b      	ldr	r3, [r3, #0]
+ 8000210:	f003 0301 	and.w	r3, r3, #1
+ 8000214:	2b00      	cmp	r3, #0
+ 8000216:	d006      	beq.n	8000226 <display_counter+0x1e>
+  	GPIOB->ODR |=  (1UL << 4); 	// If bit 0 is 1, turn ON LED1 (PB4 high = LED1 on)
+ 8000218:	4b13      	ldr	r3, [pc, #76]	@ (8000268 <display_counter+0x60>)
+ 800021a:	695b      	ldr	r3, [r3, #20]
+ 800021c:	4a12      	ldr	r2, [pc, #72]	@ (8000268 <display_counter+0x60>)
+ 800021e:	f043 0310 	orr.w	r3, r3, #16
+ 8000222:	6153      	str	r3, [r2, #20]
+ 8000224:	e005      	b.n	8000232 <display_counter+0x2a>
+  else
+  	GPIOB->ODR &= ~(1UL << 4);	// If bit 0 is 0, turn OFF LED1 (PB4 low = LED1 off)
+ 8000226:	4b10      	ldr	r3, [pc, #64]	@ (8000268 <display_counter+0x60>)
+ 8000228:	695b      	ldr	r3, [r3, #20]
+ 800022a:	4a0f      	ldr	r2, [pc, #60]	@ (8000268 <display_counter+0x60>)
+ 800022c:	f023 0310 	bic.w	r3, r3, #16
+ 8000230:	6153      	str	r3, [r2, #20]
+  if (counter & 0x2)				// bit1(MSB) LED2
+ 8000232:	4b0c      	ldr	r3, [pc, #48]	@ (8000264 <display_counter+0x5c>)
+ 8000234:	681b      	ldr	r3, [r3, #0]
+ 8000236:	f003 0302 	and.w	r3, r3, #2
+ 800023a:	2b00      	cmp	r3, #0
+ 800023c:	d006      	beq.n	800024c <display_counter+0x44>
+  	GPIOB->ODR &= ~(1UL << 5);  // If bit 1 is 1, turn ON LED2 (PB5 low = LED2 on (negative))
+ 800023e:	4b0a      	ldr	r3, [pc, #40]	@ (8000268 <display_counter+0x60>)
+ 8000240:	695b      	ldr	r3, [r3, #20]
+ 8000242:	4a09      	ldr	r2, [pc, #36]	@ (8000268 <display_counter+0x60>)
+ 8000244:	f023 0320 	bic.w	r3, r3, #32
+ 8000248:	6153      	str	r3, [r2, #20]
+  else
+  	GPIOB->ODR |=  (1UL << 5);  // If bit 1 is 0, turn OFF LED2 (PB5 high = LED2 off)
+}
+ 800024a:	e005      	b.n	8000258 <display_counter+0x50>
+  	GPIOB->ODR |=  (1UL << 5);  // If bit 1 is 0, turn OFF LED2 (PB5 high = LED2 off)
+ 800024c:	4b06      	ldr	r3, [pc, #24]	@ (8000268 <display_counter+0x60>)
+ 800024e:	695b      	ldr	r3, [r3, #20]
+ 8000250:	4a05      	ldr	r2, [pc, #20]	@ (8000268 <display_counter+0x60>)
+ 8000252:	f043 0320 	orr.w	r3, r3, #32
+ 8000256:	6153      	str	r3, [r2, #20]
+}
+ 8000258:	bf00      	nop
+ 800025a:	46bd      	mov	sp, r7
+ 800025c:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000260:	4770      	bx	lr
+ 8000262:	bf00      	nop
+ 8000264:	2000001c 	.word	0x2000001c
+ 8000268:	48000400 	.word	0x48000400
+
+0800026c <configure_LED_pins>:
+void configure_LED_pins(){
+ 800026c:	b480      	push	{r7}
+ 800026e:	af00      	add	r7, sp, #0
+	// 1. Enable the clock to GPIO Port B
+	RCC->AHB2ENR |= RCC_AHB2ENR_GPIOBEN; // AHB2ENR clock enable register. Sets bit 1(GPIOBEN) to 1 so GPIOB registers respond to read/write
+ 8000270:	4b1d      	ldr	r3, [pc, #116]	@ (80002e8 <configure_LED_pins+0x7c>)
+ 8000272:	6cdb      	ldr	r3, [r3, #76]	@ 0x4c
+ 8000274:	4a1c      	ldr	r2, [pc, #112]	@ (80002e8 <configure_LED_pins+0x7c>)
+ 8000276:	f043 0302 	orr.w	r3, r3, #2
+ 800027a:	64d3      	str	r3, [r2, #76]	@ 0x4c
+	//LED1 Set up (PB4)
+	// 2. Configure GPIO Mode to 'Output': Input(00), Output(01), AlterFunc(10), Analog(11)
+	GPIOB->MODER &= ~(3UL << (2*4));   // Clear bits 10 and 11 to 00 for Pin 4
+ 800027c:	4b1b      	ldr	r3, [pc, #108]	@ (80002ec <configure_LED_pins+0x80>)
+ 800027e:	681b      	ldr	r3, [r3, #0]
+ 8000280:	4a1a      	ldr	r2, [pc, #104]	@ (80002ec <configure_LED_pins+0x80>)
+ 8000282:	f423 7340 	bic.w	r3, r3, #768	@ 0x300
+ 8000286:	6013      	str	r3, [r2, #0]
+	GPIOB->MODER |=  (1UL << (2*4));   // Set bit 10 to 1 (Output mode) = 01
+ 8000288:	4b18      	ldr	r3, [pc, #96]	@ (80002ec <configure_LED_pins+0x80>)
+ 800028a:	681b      	ldr	r3, [r3, #0]
+ 800028c:	4a17      	ldr	r2, [pc, #92]	@ (80002ec <configure_LED_pins+0x80>)
+ 800028e:	f443 7380 	orr.w	r3, r3, #256	@ 0x100
+ 8000292:	6013      	str	r3, [r2, #0]
+  // 3. Configure GPIO Output Type to 'Push-Pull': Output push-pull (0), Output open drain (1)
+	 GPIOB->OTYPER &= ~(1UL << 4);      // Only one bit per pin. Clear bit 4 to 0 for output push-pull
+ 8000294:	4b15      	ldr	r3, [pc, #84]	@ (80002ec <configure_LED_pins+0x80>)
+ 8000296:	685b      	ldr	r3, [r3, #4]
+ 8000298:	4a14      	ldr	r2, [pc, #80]	@ (80002ec <configure_LED_pins+0x80>)
+ 800029a:	f023 0310 	bic.w	r3, r3, #16
+ 800029e:	6053      	str	r3, [r2, #4]
+	//Using external resistor for push pull
+  // 4. Configure GPIO Pull-Up/Pull-Down to 'No Pull-up or Pull-down': No pull-up, pull-down (00), Pull-up (01), Pull-down (10), Reserved (11)
+	 GPIOB->PUPDR &= ~(3UL << (2*4));   // Clear bits 10 and 11 to 00 for no pull-up, pull down
+ 80002a0:	4b12      	ldr	r3, [pc, #72]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002a2:	68db      	ldr	r3, [r3, #12]
+ 80002a4:	4a11      	ldr	r2, [pc, #68]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002a6:	f423 7340 	bic.w	r3, r3, #768	@ 0x300
+ 80002aa:	60d3      	str	r3, [r2, #12]
+	 //LED2 Set up (PB5)
+	 // 2. Configure GPIO Mode to 'Output': Input(00), Output(01), AlterFunc(10), Analog(11)
+	GPIOB->MODER &= ~(3UL << (2*5));   // Clear bits 10 and 11 to 00 for Pin 5
+ 80002ac:	4b0f      	ldr	r3, [pc, #60]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002ae:	681b      	ldr	r3, [r3, #0]
+ 80002b0:	4a0e      	ldr	r2, [pc, #56]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002b2:	f423 6340 	bic.w	r3, r3, #3072	@ 0xc00
+ 80002b6:	6013      	str	r3, [r2, #0]
+	GPIOB->MODER |=  (1UL << (2*5));   // Set bit 10 to 1 (Output mode) = 01
+ 80002b8:	4b0c      	ldr	r3, [pc, #48]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002ba:	681b      	ldr	r3, [r3, #0]
+ 80002bc:	4a0b      	ldr	r2, [pc, #44]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002be:	f443 6380 	orr.w	r3, r3, #1024	@ 0x400
+ 80002c2:	6013      	str	r3, [r2, #0]
+	 // 3. Configure GPIO Output Type to 'Push-Pull': Output push-pull (0), Output open drain (1)
+	GPIOB->OTYPER &= ~(1UL << 5);      // Only one bit per pin. Clear bit 5 to 0 for output push-pull
+ 80002c4:	4b09      	ldr	r3, [pc, #36]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002c6:	685b      	ldr	r3, [r3, #4]
+ 80002c8:	4a08      	ldr	r2, [pc, #32]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002ca:	f023 0320 	bic.w	r3, r3, #32
+ 80002ce:	6053      	str	r3, [r2, #4]
+	//Using external resistor for push pull
+	 // 4. Configure GPIO Pull-Up/Pull-Down to 'No Pull-up or Pull-down': No pull-up, pull-down (00), Pull-up (01), Pull-down (10), Reserved (11)
+	GPIOB->PUPDR &= ~(3UL << (2*5));   // Clear bits 10 and 11 to 00 for no pull-up, pull down
+ 80002d0:	4b06      	ldr	r3, [pc, #24]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002d2:	68db      	ldr	r3, [r3, #12]
+ 80002d4:	4a05      	ldr	r2, [pc, #20]	@ (80002ec <configure_LED_pins+0x80>)
+ 80002d6:	f423 6340 	bic.w	r3, r3, #3072	@ 0xc00
+ 80002da:	60d3      	str	r3, [r2, #12]
+}
+ 80002dc:	bf00      	nop
+ 80002de:	46bd      	mov	sp, r7
+ 80002e0:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 80002e4:	4770      	bx	lr
+ 80002e6:	bf00      	nop
+ 80002e8:	40021000 	.word	0x40021000
+ 80002ec:	48000400 	.word	0x48000400
+
+080002f0 <configure_Button_pins>:
+void configure_Button_pins(){
+ 80002f0:	b480      	push	{r7}
+ 80002f2:	af00      	add	r7, sp, #0
+	 // 1. Enable the clock to GPIO Port C
+	 RCC->AHB2ENR |= RCC_AHB2ENR_GPIOCEN; // AHB2ENR clock enable register. Sets bit 2(GRIOCEN) to 1 so GPIOC registers respond to read/write
+ 80002f4:	4b11      	ldr	r3, [pc, #68]	@ (800033c <configure_Button_pins+0x4c>)
+ 80002f6:	6cdb      	ldr	r3, [r3, #76]	@ 0x4c
+ 80002f8:	4a10      	ldr	r2, [pc, #64]	@ (800033c <configure_Button_pins+0x4c>)
+ 80002fa:	f043 0304 	orr.w	r3, r3, #4
+ 80002fe:	64d3      	str	r3, [r2, #76]	@ 0x4c
+	 //Using external resistor for push pull
+	 //SW1 set up (PC2)
+	 // 2. Configure GPIO Mode to 'Input': Input(00), Output(01), AlterFunc(10), Analog(11)
+	 GPIOC->MODER &= ~(3UL << (2*2));   // Set bits 4 and 5 to 00 for Pin 2
+ 8000300:	4b0f      	ldr	r3, [pc, #60]	@ (8000340 <configure_Button_pins+0x50>)
+ 8000302:	681b      	ldr	r3, [r3, #0]
+ 8000304:	4a0e      	ldr	r2, [pc, #56]	@ (8000340 <configure_Button_pins+0x50>)
+ 8000306:	f023 0330 	bic.w	r3, r3, #48	@ 0x30
+ 800030a:	6013      	str	r3, [r2, #0]
+	 // 3. Configure GPIO Pull-Up/Pull-Down to 'No Pull-up or Pull-down': No pull-up, pull-down (00), Pull-up (01), Pull-down (10), Reserved (11)
+	 GPIOC->PUPDR &= ~(3UL << (2*2));   // Clear bits 4 and 5 to 00 for no pull-up, pull down
+ 800030c:	4b0c      	ldr	r3, [pc, #48]	@ (8000340 <configure_Button_pins+0x50>)
+ 800030e:	68db      	ldr	r3, [r3, #12]
+ 8000310:	4a0b      	ldr	r2, [pc, #44]	@ (8000340 <configure_Button_pins+0x50>)
+ 8000312:	f023 0330 	bic.w	r3, r3, #48	@ 0x30
+ 8000316:	60d3      	str	r3, [r2, #12]
+	 //SW2 set up (PC3)
+	 // 2. Configure GPIO Mode to 'Input': Input(00), Output(01), AlterFunc(10), Analog(11)
+	 GPIOC->MODER &= ~(3UL << (2*3));   // Set bits 6 and 7 to 00 for Pin 3
+ 8000318:	4b09      	ldr	r3, [pc, #36]	@ (8000340 <configure_Button_pins+0x50>)
+ 800031a:	681b      	ldr	r3, [r3, #0]
+ 800031c:	4a08      	ldr	r2, [pc, #32]	@ (8000340 <configure_Button_pins+0x50>)
+ 800031e:	f023 03c0 	bic.w	r3, r3, #192	@ 0xc0
+ 8000322:	6013      	str	r3, [r2, #0]
+	 //Using external resistor for push pull
+	 // 3. Configure GPIO Pull-Up/Pull-Down to 'No Pull-up or Pull-down': No pull-up, pull-down (00), Pull-up (01), Pull-down (10), Reserved (11)
+	 GPIOC->PUPDR &= ~(3UL << (2*3));   // Clear bits 6 and 7 to 00 for no pull-up, pull down
+ 8000324:	4b06      	ldr	r3, [pc, #24]	@ (8000340 <configure_Button_pins+0x50>)
+ 8000326:	68db      	ldr	r3, [r3, #12]
+ 8000328:	4a05      	ldr	r2, [pc, #20]	@ (8000340 <configure_Button_pins+0x50>)
+ 800032a:	f023 03c0 	bic.w	r3, r3, #192	@ 0xc0
+ 800032e:	60d3      	str	r3, [r2, #12]
+}
+ 8000330:	bf00      	nop
+ 8000332:	46bd      	mov	sp, r7
+ 8000334:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000338:	4770      	bx	lr
+ 800033a:	bf00      	nop
+ 800033c:	40021000 	.word	0x40021000
+ 8000340:	48000800 	.word	0x48000800
+
+08000344 <configure_EXTI>:
+void configure_EXTI(){
+ 8000344:	b580      	push	{r7, lr}
+ 8000346:	af00      	add	r7, sp, #0
+	 // 1. Enable NVIC interupt source for EXTI2 and EXTI3
+	  NVIC_EnableIRQ(EXTI2_IRQn); //IRQ:8 Address:0x0000 0060
+ 8000348:	2008      	movs	r0, #8
+ 800034a:	f7ff ff3f 	bl	80001cc <__NVIC_EnableIRQ>
+	  NVIC_EnableIRQ(EXTI3_IRQn); //IRQ:9 Address:0x0000 0064
+ 800034e:	2009      	movs	r0, #9
+ 8000350:	f7ff ff3c 	bl	80001cc <__NVIC_EnableIRQ>
+	 // 2. Enable the SYSCFGEN clock
+	  RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN; // APB2ENR clock enable register. Sets bit 0(SYSCFGEN) to 1
+ 8000354:	4b21      	ldr	r3, [pc, #132]	@ (80003dc <configure_EXTI+0x98>)
+ 8000356:	6e1b      	ldr	r3, [r3, #96]	@ 0x60
+ 8000358:	4a20      	ldr	r2, [pc, #128]	@ (80003dc <configure_EXTI+0x98>)
+ 800035a:	f043 0301 	orr.w	r3, r3, #1
+ 800035e:	6613      	str	r3, [r2, #96]	@ 0x60
+	 //EXTI2 set up (PC2-Positive-Rising Edge on press) Port C
+	 // 3. Clear EXTI2 bits (8-11) in SYSCFG's EXTICR1 Register
+	  SYSCFG->EXTICR[0] &= ~SYSCFG_EXTICR1_EXTI2;
+ 8000360:	4b1f      	ldr	r3, [pc, #124]	@ (80003e0 <configure_EXTI+0x9c>)
+ 8000362:	689b      	ldr	r3, [r3, #8]
+ 8000364:	4a1e      	ldr	r2, [pc, #120]	@ (80003e0 <configure_EXTI+0x9c>)
+ 8000366:	f423 63e0 	bic.w	r3, r3, #1792	@ 0x700
+ 800036a:	6093      	str	r3, [r2, #8]
+	 // 4. Set PC2 (0010) as the EXTI2 source in SYSCFG_EXTICR1
+	  SYSCFG->EXTICR[0] |=  SYSCFG_EXTICR1_EXTI2_PC;
+ 800036c:	4b1c      	ldr	r3, [pc, #112]	@ (80003e0 <configure_EXTI+0x9c>)
+ 800036e:	689b      	ldr	r3, [r3, #8]
+ 8000370:	4a1b      	ldr	r2, [pc, #108]	@ (80003e0 <configure_EXTI+0x9c>)
+ 8000372:	f443 7300 	orr.w	r3, r3, #512	@ 0x200
+ 8000376:	6093      	str	r3, [r2, #8]
+	 // 5. Enable (unmask) the EXTI2 interrupt by setting its corresponding bit in the EXTI's IMR
+	  EXTI->IMR1  |=  (1<<2);
+ 8000378:	4b1a      	ldr	r3, [pc, #104]	@ (80003e4 <configure_EXTI+0xa0>)
+ 800037a:	681b      	ldr	r3, [r3, #0]
+ 800037c:	4a19      	ldr	r2, [pc, #100]	@ (80003e4 <configure_EXTI+0xa0>)
+ 800037e:	f043 0304 	orr.w	r3, r3, #4
+ 8000382:	6013      	str	r3, [r2, #0]
+	 //6. Enable interrupt trigger for just rising (button release) and not falling (button press) edge
+	  EXTI->RTSR1 |=  (1<<2); // Rising  1 = Enabled
+ 8000384:	4b17      	ldr	r3, [pc, #92]	@ (80003e4 <configure_EXTI+0xa0>)
+ 8000386:	689b      	ldr	r3, [r3, #8]
+ 8000388:	4a16      	ldr	r2, [pc, #88]	@ (80003e4 <configure_EXTI+0xa0>)
+ 800038a:	f043 0304 	orr.w	r3, r3, #4
+ 800038e:	6093      	str	r3, [r2, #8]
+	  EXTI->FTSR1 &= ~(1<<2); // Falling 0 = Disabled
+ 8000390:	4b14      	ldr	r3, [pc, #80]	@ (80003e4 <configure_EXTI+0xa0>)
+ 8000392:	68db      	ldr	r3, [r3, #12]
+ 8000394:	4a13      	ldr	r2, [pc, #76]	@ (80003e4 <configure_EXTI+0xa0>)
+ 8000396:	f023 0304 	bic.w	r3, r3, #4
+ 800039a:	60d3      	str	r3, [r2, #12]
+	 //EXTI3 set up (PC3-Negative-Falling Edge on press) Port C
+	 // 3. Clear EXTI3 bits (12-15) in SYSCFG's EXTICR1 Register
+	  SYSCFG->EXTICR[0] &= ~SYSCFG_EXTICR1_EXTI3;
+ 800039c:	4b10      	ldr	r3, [pc, #64]	@ (80003e0 <configure_EXTI+0x9c>)
+ 800039e:	689b      	ldr	r3, [r3, #8]
+ 80003a0:	4a0f      	ldr	r2, [pc, #60]	@ (80003e0 <configure_EXTI+0x9c>)
+ 80003a2:	f423 43e0 	bic.w	r3, r3, #28672	@ 0x7000
+ 80003a6:	6093      	str	r3, [r2, #8]
+	 // 4. Set PC3 (0010) as the EXTI3 source in SYSCFG_EXTICR1
+	  SYSCFG->EXTICR[0] |=  SYSCFG_EXTICR1_EXTI3_PC;
+ 80003a8:	4b0d      	ldr	r3, [pc, #52]	@ (80003e0 <configure_EXTI+0x9c>)
+ 80003aa:	689b      	ldr	r3, [r3, #8]
+ 80003ac:	4a0c      	ldr	r2, [pc, #48]	@ (80003e0 <configure_EXTI+0x9c>)
+ 80003ae:	f443 5300 	orr.w	r3, r3, #8192	@ 0x2000
+ 80003b2:	6093      	str	r3, [r2, #8]
+	 // 5. Enable (unmask) the EXTI3 interrupt by setting its corresponding bit in the EXTI's IMR
+	  EXTI->IMR1  |=  (1<<3);
+ 80003b4:	4b0b      	ldr	r3, [pc, #44]	@ (80003e4 <configure_EXTI+0xa0>)
+ 80003b6:	681b      	ldr	r3, [r3, #0]
+ 80003b8:	4a0a      	ldr	r2, [pc, #40]	@ (80003e4 <configure_EXTI+0xa0>)
+ 80003ba:	f043 0308 	orr.w	r3, r3, #8
+ 80003be:	6013      	str	r3, [r2, #0]
+	 //6. Enable interrupt trigger for just falling (button press) edges and not rising (button release) and
+	  EXTI->RTSR1 &= ~(1<<3); // Rising  0 = Disabled
+ 80003c0:	4b08      	ldr	r3, [pc, #32]	@ (80003e4 <configure_EXTI+0xa0>)
+ 80003c2:	689b      	ldr	r3, [r3, #8]
+ 80003c4:	4a07      	ldr	r2, [pc, #28]	@ (80003e4 <configure_EXTI+0xa0>)
+ 80003c6:	f023 0308 	bic.w	r3, r3, #8
+ 80003ca:	6093      	str	r3, [r2, #8]
+	  EXTI->FTSR1 |=  (1<<3); // Falling 1 = Enabled
+ 80003cc:	4b05      	ldr	r3, [pc, #20]	@ (80003e4 <configure_EXTI+0xa0>)
+ 80003ce:	68db      	ldr	r3, [r3, #12]
+ 80003d0:	4a04      	ldr	r2, [pc, #16]	@ (80003e4 <configure_EXTI+0xa0>)
+ 80003d2:	f043 0308 	orr.w	r3, r3, #8
+ 80003d6:	60d3      	str	r3, [r2, #12]
+}
+ 80003d8:	bf00      	nop
+ 80003da:	bd80      	pop	{r7, pc}
+ 80003dc:	40021000 	.word	0x40021000
+ 80003e0:	40010000 	.word	0x40010000
+ 80003e4:	40010400 	.word	0x40010400
+
+080003e8 <EXTI2_IRQHandler>:
+int pressed_SW2(){
+	return ((GPIOC->IDR & (1UL << 3)) == 0U) ? 1U : 0U;  // If ==0 is true, returns 1, ? 1U : 0U converts results to either 1 or 0
+														 // returns 0(high) = 1(false) = not pressed, returns 1(low) = 0(true) = pressed
+}
+// EXTI 2 PC2 SW1 to toggle LED1, LED2 unchanged
+void EXTI2_IRQHandler(void){
+ 80003e8:	b580      	push	{r7, lr}
+ 80003ea:	af00      	add	r7, sp, #0
+  if ((EXTI->PR1 & EXTI_PR1_PIF2) == EXTI_PR1_PIF2){  //Check if EXTI2 interrupt flag is set
+ 80003ec:	4b09      	ldr	r3, [pc, #36]	@ (8000414 <EXTI2_IRQHandler+0x2c>)
+ 80003ee:	695b      	ldr	r3, [r3, #20]
+ 80003f0:	f003 0304 	and.w	r3, r3, #4
+ 80003f4:	2b04      	cmp	r3, #4
+ 80003f6:	d10b      	bne.n	8000410 <EXTI2_IRQHandler+0x28>
+      EXTI->PR1 = (1U<<2);               				// clear any flags by writing 1 to bit 2
+ 80003f8:	4b06      	ldr	r3, [pc, #24]	@ (8000414 <EXTI2_IRQHandler+0x2c>)
+ 80003fa:	2204      	movs	r2, #4
+ 80003fc:	615a      	str	r2, [r3, #20]
+      counter = (counter + 1) & 0x3;                  // count + 1, & 0x3 keeps it to just 2 bits
+ 80003fe:	4b06      	ldr	r3, [pc, #24]	@ (8000418 <EXTI2_IRQHandler+0x30>)
+ 8000400:	681b      	ldr	r3, [r3, #0]
+ 8000402:	3301      	adds	r3, #1
+ 8000404:	f003 0303 	and.w	r3, r3, #3
+ 8000408:	4a03      	ldr	r2, [pc, #12]	@ (8000418 <EXTI2_IRQHandler+0x30>)
+ 800040a:	6013      	str	r3, [r2, #0]
+      display_counter();                              // update LEDs
+ 800040c:	f7ff fefc 	bl	8000208 <display_counter>
+  }
+}
+ 8000410:	bf00      	nop
+ 8000412:	bd80      	pop	{r7, pc}
+ 8000414:	40010400 	.word	0x40010400
+ 8000418:	2000001c 	.word	0x2000001c
+
+0800041c <EXTI3_IRQHandler>:
+// EXTI 3 PC3 SW2 to toggle LED2, LED1 unchanged
+void EXTI3_IRQHandler(void){
+ 800041c:	b580      	push	{r7, lr}
+ 800041e:	af00      	add	r7, sp, #0
+	if ((EXTI->PR1 & EXTI_PR1_PIF3) == EXTI_PR1_PIF3) { //Check if  EXTI3 interrupt flag is set
+ 8000420:	4b09      	ldr	r3, [pc, #36]	@ (8000448 <EXTI3_IRQHandler+0x2c>)
+ 8000422:	695b      	ldr	r3, [r3, #20]
+ 8000424:	f003 0308 	and.w	r3, r3, #8
+ 8000428:	2b08      	cmp	r3, #8
+ 800042a:	d10b      	bne.n	8000444 <EXTI3_IRQHandler+0x28>
+      EXTI->PR1 = (1U<<3);               				// clear any flags by writing 1 to bit 3
+ 800042c:	4b06      	ldr	r3, [pc, #24]	@ (8000448 <EXTI3_IRQHandler+0x2c>)
+ 800042e:	2208      	movs	r2, #8
+ 8000430:	615a      	str	r2, [r3, #20]
+      counter = (counter + 3) & 0x3;                  // Adding 3 is equivalent to subtracting 1, & 0x3 keeps it to just 2 bits
+ 8000432:	4b06      	ldr	r3, [pc, #24]	@ (800044c <EXTI3_IRQHandler+0x30>)
+ 8000434:	681b      	ldr	r3, [r3, #0]
+ 8000436:	3303      	adds	r3, #3
+ 8000438:	f003 0303 	and.w	r3, r3, #3
+ 800043c:	4a03      	ldr	r2, [pc, #12]	@ (800044c <EXTI3_IRQHandler+0x30>)
+ 800043e:	6013      	str	r3, [r2, #0]
+      display_counter();                              // update LEDs
+ 8000440:	f7ff fee2 	bl	8000208 <display_counter>
+	}
+}
+ 8000444:	bf00      	nop
+ 8000446:	bd80      	pop	{r7, pc}
+ 8000448:	40010400 	.word	0x40010400
+ 800044c:	2000001c 	.word	0x2000001c
+
+08000450 <main>:
+int main(void){
+ 8000450:	b580      	push	{r7, lr}
+ 8000452:	af00      	add	r7, sp, #0
+	configure_LED_pins(); 								// Set up PB4 and PB5 for LED output
+ 8000454:	f7ff ff0a 	bl	800026c <configure_LED_pins>
+	configure_Button_pins();							// Set up PC2 and PC3 for button input
+ 8000458:	f7ff ff4a 	bl	80002f0 <configure_Button_pins>
+	configure_EXTI();									// Configure EXTI interrupts for SW1 and SW2
+ 800045c:	f7ff ff72 	bl	8000344 <configure_EXTI>
+		// clear any EXTI flags by writing a 1
+		EXTI->PR1 = (1UL<<2);
+ 8000460:	4b06      	ldr	r3, [pc, #24]	@ (800047c <main+0x2c>)
+ 8000462:	2204      	movs	r2, #4
+ 8000464:	615a      	str	r2, [r3, #20]
+		EXTI->PR1 = (1UL<<3);
+ 8000466:	4b05      	ldr	r3, [pc, #20]	@ (800047c <main+0x2c>)
+ 8000468:	2208      	movs	r2, #8
+ 800046a:	615a      	str	r2, [r3, #20]
+	counter = 0;										// Set
+ 800046c:	4b04      	ldr	r3, [pc, #16]	@ (8000480 <main+0x30>)
+ 800046e:	2200      	movs	r2, #0
+ 8000470:	601a      	str	r2, [r3, #0]
+	display_counter();
+ 8000472:	f7ff fec9 	bl	8000208 <display_counter>
+	while(1){
+		 __WFI(); // wait for interrupt
+ 8000476:	bf30      	wfi
+ 8000478:	e7fd      	b.n	8000476 <main+0x26>
+ 800047a:	bf00      	nop
+ 800047c:	40010400 	.word	0x40010400
+ 8000480:	2000001c 	.word	0x2000001c
+
+08000484 <Reset_Handler>:
+ 8000484:	480d      	ldr	r0, [pc, #52]	@ (80004bc <LoopForever+0x2>)
+ 8000486:	4685      	mov	sp, r0
+ 8000488:	f3af 8000 	nop.w
+ 800048c:	480c      	ldr	r0, [pc, #48]	@ (80004c0 <LoopForever+0x6>)
+ 800048e:	490d      	ldr	r1, [pc, #52]	@ (80004c4 <LoopForever+0xa>)
+ 8000490:	4a0d      	ldr	r2, [pc, #52]	@ (80004c8 <LoopForever+0xe>)
+ 8000492:	2300      	movs	r3, #0
+ 8000494:	e002      	b.n	800049c <LoopCopyDataInit>
+
+08000496 <CopyDataInit>:
+ 8000496:	58d4      	ldr	r4, [r2, r3]
+ 8000498:	50c4      	str	r4, [r0, r3]
+ 800049a:	3304      	adds	r3, #4
+
+0800049c <LoopCopyDataInit>:
+ 800049c:	18c4      	adds	r4, r0, r3
+ 800049e:	428c      	cmp	r4, r1
+ 80004a0:	d3f9      	bcc.n	8000496 <CopyDataInit>
+ 80004a2:	4a0a      	ldr	r2, [pc, #40]	@ (80004cc <LoopForever+0x12>)
+ 80004a4:	4c0a      	ldr	r4, [pc, #40]	@ (80004d0 <LoopForever+0x16>)
+ 80004a6:	2300      	movs	r3, #0
+ 80004a8:	e001      	b.n	80004ae <LoopFillZerobss>
+
+080004aa <FillZerobss>:
+ 80004aa:	6013      	str	r3, [r2, #0]
+ 80004ac:	3204      	adds	r2, #4
+
+080004ae <LoopFillZerobss>:
+ 80004ae:	42a2      	cmp	r2, r4
+ 80004b0:	d3fb      	bcc.n	80004aa <FillZerobss>
+ 80004b2:	f000 f811 	bl	80004d8 <__libc_init_array>
+ 80004b6:	f7ff ffcb 	bl	8000450 <main>
+
+080004ba <LoopForever>:
+ 80004ba:	e7fe      	b.n	80004ba <LoopForever>
+ 80004bc:	20018000 	.word	0x20018000
+ 80004c0:	20000000 	.word	0x20000000
+ 80004c4:	20000000 	.word	0x20000000
+ 80004c8:	08000540 	.word	0x08000540
+ 80004cc:	20000000 	.word	0x20000000
+ 80004d0:	20000020 	.word	0x20000020
+
+080004d4 <ADC1_2_IRQHandler>:
+ 80004d4:	e7fe      	b.n	80004d4 <ADC1_2_IRQHandler>
+	...
+
+080004d8 <__libc_init_array>:
+ 80004d8:	b570      	push	{r4, r5, r6, lr}
+ 80004da:	4d0d      	ldr	r5, [pc, #52]	@ (8000510 <__libc_init_array+0x38>)
+ 80004dc:	4c0d      	ldr	r4, [pc, #52]	@ (8000514 <__libc_init_array+0x3c>)
+ 80004de:	1b64      	subs	r4, r4, r5
+ 80004e0:	10a4      	asrs	r4, r4, #2
+ 80004e2:	2600      	movs	r6, #0
+ 80004e4:	42a6      	cmp	r6, r4
+ 80004e6:	d109      	bne.n	80004fc <__libc_init_array+0x24>
+ 80004e8:	4d0b      	ldr	r5, [pc, #44]	@ (8000518 <__libc_init_array+0x40>)
+ 80004ea:	4c0c      	ldr	r4, [pc, #48]	@ (800051c <__libc_init_array+0x44>)
+ 80004ec:	f000 f818 	bl	8000520 <_init>
+ 80004f0:	1b64      	subs	r4, r4, r5
+ 80004f2:	10a4      	asrs	r4, r4, #2
+ 80004f4:	2600      	movs	r6, #0
+ 80004f6:	42a6      	cmp	r6, r4
+ 80004f8:	d105      	bne.n	8000506 <__libc_init_array+0x2e>
+ 80004fa:	bd70      	pop	{r4, r5, r6, pc}
+ 80004fc:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000500:	4798      	blx	r3
+ 8000502:	3601      	adds	r6, #1
+ 8000504:	e7ee      	b.n	80004e4 <__libc_init_array+0xc>
+ 8000506:	f855 3b04 	ldr.w	r3, [r5], #4
+ 800050a:	4798      	blx	r3
+ 800050c:	3601      	adds	r6, #1
+ 800050e:	e7f2      	b.n	80004f6 <__libc_init_array+0x1e>
+ 8000510:	08000538 	.word	0x08000538
+ 8000514:	08000538 	.word	0x08000538
+ 8000518:	08000538 	.word	0x08000538
+ 800051c:	0800053c 	.word	0x0800053c
+
+08000520 <_init>:
+ 8000520:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8000522:	bf00      	nop
+ 8000524:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000526:	bc08      	pop	{r3}
+ 8000528:	469e      	mov	lr, r3
+ 800052a:	4770      	bx	lr
+
+0800052c <_fini>:
+ 800052c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 800052e:	bf00      	nop
+ 8000530:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000532:	bc08      	pop	{r3}
+ 8000534:	469e      	mov	lr, r3
+ 8000536:	4770      	bx	lr

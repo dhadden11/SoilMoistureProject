@@ -1,0 +1,17 @@
+C:/Users/hooke/STM32CubeIDE/workspace_1.19.0/Final_Project/CMSIS/Include/core_cm4.h:1679:22:__NVIC_EnableIRQ	16	static,ignoring_inline_asm
+../Src/main.c:39:6:configure_Display_pins	8	static
+../Src/main.c:79:13:clear_display	4	static
+../Src/main.c:90:13:set_display	16	static
+../Src/main.c:104:13:display_digit	16	static
+../Src/main.c:111:6:configure_Button_pins	4	static
+../Src/main.c:123:6:configure_EXTI	8	static
+../Src/main.c:146:6:EXTI2_IRQHandler	8	static
+../Src/main.c:159:6:EXTI3_IRQHandler	8	static
+../Src/main.c:168:6:ADC1_Wakeup	16	static
+../Src/main.c:182:6:ADC_Common_Configuration	4	static
+../Src/main.c:193:6:ADC_Pin_Init	4	static
+../Src/main.c:204:6:ADC_Init	8	static
+../Src/main.c:238:10:ADC1_Read	4	static
+../Src/main.c:249:9:moisture_to_level	32	static
+../Src/main.c:261:13:measure_and_display	16	static
+../Src/main.c:269:5:main	8	static,ignoring_inline_asm
