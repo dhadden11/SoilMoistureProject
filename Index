@@ -1,0 +1,65 @@
+# Project Title
+Soil Moisture Analyzer Using STM32L476 (NUCLEO-L476RG)
+
+## Description
+This project is a low-power soil moisture indicator built on the STM32L476 NUCLEO board. It reads an analog soil moisture sensor using the STM32’s 12-bit ADC, converts the raw ADC value into a moisture “level” from **1 (very wet)** to **9 (very dry)**, and displays that level on a **single-digit 7-segment LED**.
+
+The goal was to create a simple, easy-to-use indicator that demonstrates core embedded concepts (GPIO, ADC, EXTI interrupts, and low-power sleep) while solving a real-world problem: quickly checking whether a plant needs water without guessing.
+
+
+## Demo
+- Video: (link to YouTube/Drive/etc.)
+- Photos: see below
+
+## How it works
+- Key components
+- **Microcontroller:** STM32L476RG on the NUCLEO-L476RG board  
+- **Moisture sensor (analog):** connected to **PA1 → ADC1 Channel 6 (ADC1_IN6)**  
+- **7-segment LED display:** driven by GPIOA pins  
+  - a → PA5  
+  - b → PA6  
+  - c → PA7  
+  - d → PA8  
+  - e → PA9  
+  - f → PA11  
+  - g → PA12  
+- **Buttons:**
+  - **SW1 (PC2, rising edge, EXTI2):** toggles Sleep/Active mode  
+  - **SW2 (PC3, falling edge, EXTI3):** forces a new measurement (only when Active)
+- Algorithm / design
+1. **Low-power default behavior**
+   - The CPU sits in sleep using `__WFI()` and only wakes on external interrupts.
+
+2. **User control with interrupts**
+   - **SW1 interrupt (EXTI2)** toggles the global `active` flag:
+     - If `active = 1`, the system wakes and immediately takes one moisture measurement.
+     - If `active = 0`, the display is cleared and the system returns to sleep.
+   - **SW2 interrupt (EXTI3)** triggers a new measurement **only if the system is active**.
+
+3. **ADC sampling**
+   - The ADC is configured for:
+     - **12-bit resolution (0–4095)**
+     - **Single conversion mode**
+     - **Software trigger**
+     - **Channel 6 (PA1)**
+   - A measurement starts by setting `ADSTART`, waits for `EOC`, then reads `ADC1->DR`.
+
+4. **Moisture mapping (ADC → level 1–10, displayed as 1–9)**
+   - Two calibration constants define the usable range:
+     - `WET_ADC  = 1650` (very wet)
+     - `DRY_ADC  = 3500` (very dry)
+   - ADC values are clamped to `[WET_ADC, DRY_ADC]`, then mapped linearly:
+     - Wet → level 1  
+     - Dry → level 10 (but displayed as 9 since there is only one digit)
+
+5. **7-segment display output**
+   - A lookup table maps digits 0–9 to segment bit patterns.
+   - Before writing a new digit, the display is cleared to prevent ghosting.
+- Results
+- **Wet test (sensor submerged in water):** ADC readings near ~1630 → display shows **1**
+- **Dry test (sensor in open air):** ADC readings near ~3510–3530 → display shows **9**
+- **Partially wet soil:** readings in between → display shows intermediate digits (2–8)
+- Button behavior:
+  - SW1 reliably toggles Sleep/Active and clears the display in Sleep mode
+  - SW2 updates the reading only when Active
+- System spends most time sleeping, which supports low-power operation
